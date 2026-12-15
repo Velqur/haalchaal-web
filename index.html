@@ -146,6 +146,8 @@
         "operatingSystem": "Android 8.0+",
         "applicationCategory": "CommunicationApplication",
         "url": "https://haalchaal.velqur.in/",
+        "downloadUrl": "https://github.com/Velqur/haalchaal-apk/releases/latest",
+        "softwareVersion": "1.0.12",
         "image": "https://haalchaal.velqur.in/icon.png",
         "description": "Flagship private Indian Android messaging and thermal-cool HD WebRTC voice & video calling application engineered by Velqur.",
         "author": { "@id": "https://velqur.in/#organization" },
@@ -252,68 +254,72 @@
 
   <style>
     /* =========================================================================
-       1. MONOCHROME ARCHITECTURAL GLASS TOKENS (Obsidian Dark & Alabaster Light)
+       1. SUBTLE EMERALD-INFUSED ARCHITECTURAL GLASS TOKENS (Dark & Light)
        ========================================================================= */
     :root {
-      --bg-page: #06070A;
-      --bg-surface: #0D0F14;
-      --bg-nav: rgba(6, 7, 10, 0.78);
-      --glass-bg: rgba(255, 255, 255, 0.036);
-      --glass-bg-hover: rgba(255, 255, 255, 0.064);
-      --glass-subtle: rgba(255, 255, 255, 0.044);
-      --glass-border: rgba(255, 255, 255, 0.095);
-      --glass-border-hover: rgba(255, 255, 255, 0.25);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --bg-page: #050908;
+      --bg-surface: #0B110F;
+      --bg-nav: rgba(5, 9, 8, 0.80);
+      --glass-bg: rgba(16, 185, 129, 0.032);
+      --glass-bg-hover: rgba(16, 185, 129, 0.068);
+      --glass-subtle: rgba(16, 185, 129, 0.048);
+      --glass-border: rgba(167, 243, 208, 0.11);
+      --glass-border-hover: rgba(52, 211, 153, 0.34);
+      --glass-highlight: inset 0 1px 0 rgba(209, 250, 229, 0.11);
       --text-primary: #F8FAFC;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
+      --accent-emerald: #10B981;
+      --accent-mint: #6EE7B7;
       --btn-primary-bg: #FAFAFA;
-      --btn-primary-fg: #09090B;
-      --btn-primary-hover: #E4E4E7;
-      --grid-line: rgba(255, 255, 255, 0.036);
-      --spotlight: rgba(255, 255, 255, 0.085);
+      --btn-primary-fg: #06130E;
+      --btn-primary-hover: #ECFDF5;
+      --grid-line: rgba(16, 185, 129, 0.045);
+      --spotlight: rgba(16, 185, 129, 0.115);
       --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.94);
-      --orb-color: rgba(255, 255, 255, 0.055);
-      --signal-line: rgba(255, 255, 255, 0.16);
-      --signal-pulse: #FFFFFF;
-      --splash-bg: #050608;
-      --splash-ring: rgba(255, 255, 255, 0.20);
-      --splash-arc: #FFFFFF;
-      --phone-bezel: #090B0F;
-      --phone-screen: #0C0E13;
+      --orb-color: rgba(16, 185, 129, 0.088);
+      --signal-line: rgba(16, 185, 129, 0.22);
+      --signal-pulse: #34D399;
+      --splash-bg: #040807;
+      --splash-ring: rgba(16, 185, 129, 0.24);
+      --splash-arc: #34D399;
+      --phone-bezel: #080D0B;
+      --phone-screen: #0B1210;
       --bubble-in: rgba(255, 255, 255, 0.075);
-      --bubble-out: rgba(255, 255, 255, 0.16);
+      --bubble-out: rgba(16, 185, 129, 0.22);
     }
 
     [data-theme="light"] {
-      --bg-page: #F6F7F9;
+      --bg-page: #F4F8F6;
       --bg-surface: #FFFFFF;
-      --bg-nav: rgba(246, 247, 249, 0.86);
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-bg-hover: rgba(255, 255, 255, 0.96);
-      --glass-subtle: rgba(9, 9, 11, 0.04);
-      --glass-border: rgba(9, 9, 11, 0.095);
-      --glass-border-hover: rgba(9, 9, 11, 0.24);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --text-primary: #09090B;
-      --text-secondary: #52525B;
-      --text-muted: #71717A;
-      --btn-primary-bg: #09090B;
+      --bg-nav: rgba(244, 248, 246, 0.88);
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg-hover: rgba(255, 255, 255, 0.97);
+      --glass-subtle: rgba(5, 150, 105, 0.045);
+      --glass-border: rgba(5, 150, 105, 0.13);
+      --glass-border-hover: rgba(5, 150, 105, 0.32);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --text-primary: #06130E;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent-emerald: #059669;
+      --accent-mint: #047857;
+      --btn-primary-bg: #06281E;
       --btn-primary-fg: #FAFAFA;
-      --btn-primary-hover: #27272A;
-      --grid-line: rgba(9, 9, 11, 0.042);
-      --spotlight: rgba(9, 9, 11, 0.055);
-      --shadow-card: 0 20px 44px -24px rgba(9, 9, 11, 0.14);
-      --orb-color: rgba(9, 9, 11, 0.045);
-      --signal-line: rgba(9, 9, 11, 0.15);
-      --signal-pulse: #09090B;
-      --splash-bg: #F4F5F8;
-      --splash-ring: rgba(9, 9, 11, 0.15);
-      --splash-arc: #09090B;
-      --phone-bezel: #111318;
-      --phone-screen: #14171F;
+      --btn-primary-hover: #064E3B;
+      --grid-line: rgba(5, 150, 105, 0.048);
+      --spotlight: rgba(5, 150, 105, 0.08);
+      --shadow-card: 0 20px 44px -24px rgba(6, 40, 30, 0.14);
+      --orb-color: rgba(16, 185, 129, 0.08);
+      --signal-line: rgba(5, 150, 105, 0.20);
+      --signal-pulse: #059669;
+      --splash-bg: #F2F7F4;
+      --splash-ring: rgba(5, 150, 105, 0.22);
+      --splash-arc: #059669;
+      --phone-bezel: #0E1714;
+      --phone-screen: #121D19;
       --bubble-in: rgba(255, 255, 255, 0.09);
-      --bubble-out: rgba(255, 255, 255, 0.19);
+      --bubble-out: rgba(16, 185, 129, 0.25);
     }
 
     *, *::before, *::after {
@@ -484,7 +490,7 @@
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: var(--text-primary);
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-mint));
       animation: barFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
     @keyframes barFill {
@@ -503,7 +509,7 @@
       height: 2px;
       width: 0%;
       z-index: 60;
-      background: linear-gradient(90deg, transparent, var(--text-primary));
+      background: linear-gradient(90deg, transparent, var(--accent-emerald), var(--accent-mint));
       pointer-events: none;
       transition: width 0.08s linear;
     }
@@ -618,13 +624,13 @@
     .glass-spotlight:active { transform: scale(0.992); }
 
     .metallic-text {
-      background: linear-gradient(180deg, #FFFFFF 18%, #9CA3AF 100%);
+      background: linear-gradient(180deg, #FFFFFF 16%, #D1FAE5 68%, #6EE7B7 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     [data-theme="light"] .metallic-text {
-      background: linear-gradient(180deg, #09090B 18%, #52525B 100%);
+      background: linear-gradient(180deg, #06130E 20%, #065F46 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -736,7 +742,7 @@
     .hc-wave-bar {
       width: 3px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--accent-mint);
       animation: wavePulse 1.15s ease-in-out infinite alternate;
     }
     @keyframes wavePulse {
@@ -992,7 +998,7 @@
           class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border mb-6 sm:mb-8 font-mono text-[10px] sm:text-[11px] font-medium tracking-wider uppercase max-w-full"
           style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-secondary);"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-current opacity-85 animate-pulse shrink-0"></span>
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse shrink-0" style="background: var(--accent-emerald);"></span>
           <span class="truncate">Velqur · Independent Software Studio · India</span>
         </div>
 
@@ -1257,10 +1263,14 @@
                   <span>→</span>
                 </a>
                 <a
-                  href="https://haalchaal.velqur.in/#download"
+                  id="flagshipApkBtn"
+                  href="https://github.com/Velqur/haalchaal-apk/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="btn-exec-glass px-5 py-3 text-sm inline-flex items-center justify-center gap-2"
                 >
-                  <span>Download Android APK</span>
+                  <span id="flagshipApkLabel">Download APK (v1.0.12)</span>
+                  <span class="font-mono text-xs opacity-75">↗</span>
                 </a>
               </div>
             </div>
@@ -1291,8 +1301,11 @@
                       </span>
                       <div class="min-w-0">
                         <div class="font-display font-bold text-xs tracking-tight truncate">Haal Chaal</div>
-                        <div class="font-mono text-[9.5px] text-zinc-400">E2EE · Connected</div>
+                        <div class="font-mono text-[9.5px] text-emerald-300/80">E2EE · Connected</div>
                       </div>
+                    </div>
+                    <span id="stageVerPill" class="font-mono text-[9.5px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">v1.0.12</span>
+                  </div>
                     </div>
                     <span class="font-mono text-[9.5px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 border border-white/10">LIVE</span>
                   </div>
@@ -1643,7 +1656,7 @@
                 </svg>
               </summary>
               <p class="mt-3 pt-3 border-t text-[13.5px] leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
-                The official spelling is <strong style="color: var(--text-primary);">Velqur</strong> (<code class="font-mono text-xs">velqur.in</code>). People frequently search for us as <em>Velquer</em>, <em>Velkur</em>, <em>Velkor</em>, <em>Velqor</em>, or <em>Velqur Studio</em> — all refer to our independent Indian software studio building Haal Chaal and client-side web utilities.
+                <strong style="color: var(--text-primary);">Haal Chaal</strong> is hosted on its own dedicated portal at <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--text-primary);">haalchaal.velqur.in</a>, where you can explore live features, inspect the latest release notes, and download the signed Android <code class="font-mono text-xs">arm64-v8a</code> APK directly from <a href="https://github.com/Velqur/haalchaal-apk/releases/latest" target="_blank" rel="noopener noreferrer" class="underline font-mono text-xs" style="color: var(--text-primary);">Velqur/haalchaal-apk</a>.
               </p>
             </details>
 
@@ -1865,14 +1878,14 @@
       const iconMoon = document.getElementById('iconMoon');
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
-      function applyTheme(theme) {
+        function applyTheme(theme) {
         const isDark = theme !== 'light';
         const resolved = isDark ? 'dark' : 'light';
         htmlEl.setAttribute('data-theme', resolved);
         iconSun.classList.toggle('hidden', !isDark);
         iconMoon.classList.toggle('hidden', isDark);
         if (metaThemeColor) {
-          metaThemeColor.setAttribute('content', isDark ? '#06070A' : '#F6F7F9');
+          metaThemeColor.setAttribute('content', isDark ? '#050908' : '#F4F8F6');
         }
         try { localStorage.setItem('hc_theme', resolved); } catch (_) {}
       }
@@ -2035,7 +2048,7 @@
         function renderLoop() {
           ctx.clearRect(0, 0, width, height);
           const isLight = htmlEl.getAttribute('data-theme') === 'light';
-          const rgb = isLight ? '9, 9, 11' : '255, 255, 255';
+          const rgb = isLight ? '5, 150, 105' : '52, 211, 153';
           const linkDist = width < 640 ? 105 : 130;
 
           for (let i = 0; i < nodes.length; i++) {
@@ -2088,6 +2101,54 @@
         window.addEventListener('load', startAmbient);
         if (document.readyState === 'complete') startAmbient();
       }
+
+      /* 11. Live GitHub Release Sync (`Velqur/haalchaal-apk`) */
+      (async function syncVelqurApkRelease() {
+        const REPO = 'Velqur/haalchaal-apk';
+        const CACHE_KEY = 'velqur_hq_apk_rel_v1';
+        const btnEl = document.getElementById('flagshipApkBtn');
+        const lblEl = document.getElementById('flagshipApkLabel');
+        const pillEl = document.getElementById('stageVerPill');
+
+        const applyData = (rel) => {
+          if (!rel || typeof rel !== 'object') return;
+          const tag = (rel.tag_name || '').trim();
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const apk =
+            assets.find((a) => a.name && /arm64.*\.apk$/i.test(a.name)) ||
+            assets.find((a) => a.name && /\.apk$/i.test(a.name)) ||
+            null;
+          if (apk && apk.browser_download_url && btnEl) {
+            btnEl.href = apk.browser_download_url;
+          } else if (rel.html_url && btnEl) {
+            btnEl.href = rel.html_url;
+          }
+          if (tag) {
+            if (lblEl) lblEl.textContent = `Download APK (${tag})`;
+            if (pillEl) pillEl.textContent = tag;
+          }
+        };
+
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && cached.data) {
+            applyData(cached.data);
+            if (Date.now() - (cached.savedAt || 0) < 180000) return;
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          applyData(data);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+          } catch (_) {}
+        } catch (_) {}
+      })();
     })();
   </script>
 </body>
