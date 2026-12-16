@@ -196,7 +196,6 @@
   <style>
     /* =========================================================================
        1. EXECUTIVE OBSIDIAN, LIQUID PLATINUM & CRYSTALLINE SAPPHIRE SYSTEM
-          100% Unified with Flagship `velqur.in` HQ & `about.html`
        ========================================================================= */
     :root {
       --bg-page: #05060A;
@@ -431,23 +430,256 @@
     details[open] .faq-chevron { transform: rotate(180deg); }
     .faq-chevron { transition: transform 0.24s ease; }
 
+    /* Print-Only Letterhead & Legal Verification Footer (Hidden on Screen) */
+    .print-only { display: none; }
+
+    /* =========================================================================
+       2. EXECUTIVE A4 CORPORATE LEGAL PDF PRINT ENGINE
+          Forces high-contrast deep ink regardless of Dark/Light screen theme!
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm 16mm 16mm;
+    }
+
     @media print {
-      header, footer, aside, .no-print { display: none !important; }
-      body { background: #FFFFFF !important; color: #000000 !important; }
-      .glass-card { box-shadow: none !important; border: 1px solid #DDD !important; background: #FFF !important; }
+      :root,
+      html[data-theme="dark"],
+      html[data-theme="light"] {
+        --bg-page: #FFFFFF !important;
+        --bg-surface: #FFFFFF !important;
+        --bg-elevated: #F8FAFC !important;
+        --glass-bg: #FFFFFF !important;
+        --glass-subtle: #F8FAFC !important;
+        --glass-border: #CBD5E1 !important;
+        --glass-border-hover: #94A3B8 !important;
+        --text-primary: #0F172A !important;
+        --text-secondary: #334155 !important;
+        --text-muted: #475569 !important;
+        --accent-ice: #1D4ED8 !important;
+        --accent-prism: #1E3A8A !important;
+        --accent-emerald: #047857 !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10pt !important;
+        line-height: 1.52 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      /* Hide all web chrome, background effects, sidebars & interactive buttons */
+      header.glass-header,
+      footer.site-footer,
+      aside,
+      #scrollProgress,
+      .arch-grid,
+      .aurora-orb,
+      .screen-hero,
+      .sponsor-slot,
+      .no-print {
+        display: none !important;
+      }
+
+      /* Show official corporate letterhead & legal footer */
+      .print-only {
+        display: block !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Reset 12-column desktop layout to 100% full-bleed legal page */
+      .policy-layout-grid {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .policy-document {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        font-size: 9.8pt !important;
+        line-height: 1.54 !important;
+      }
+
+      /* Crisp 2x2 Executive Summary Pillars on Page 1 */
+      .print-summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8pt !important;
+        margin: 0 0 14pt 0 !important;
+        break-inside: avoid !important;
+      }
+
+      .print-summary-grid > .glass-card {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 8pt !important;
+        padding: 9pt 11pt !important;
+        break-inside: avoid !important;
+      }
+
+      .print-summary-grid .pillar-icon {
+        display: none !important;
+      }
+
+      .print-summary-grid h2 {
+        font-size: 9.8pt !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+        margin: 0 0 3pt 0 !important;
+      }
+
+      .print-summary-grid p {
+        font-size: 8.6pt !important;
+        line-height: 1.4 !important;
+        color: #334155 !important;
+        margin: 0 !important;
+      }
+
+      /* Crisp Section Spacing & Page-Break Discipline */
+      .policy-section {
+        margin-top: 14pt !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        page-break-inside: auto !important;
+      }
+
+      .policy-section > div:first-child {
+        padding-bottom: 5pt !important;
+        margin-bottom: 7pt !important;
+        border-bottom: 1.2pt solid #0F172A !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      h1, h2, h3, h4 {
+        color: #0F172A !important;
+        -webkit-text-fill-color: #0F172A !important;
+        background: none !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .policy-section h2 {
+        font-size: 12.5pt !important;
+        font-weight: 800 !important;
+      }
+
+      p, li, td, th {
+        color: #1E293B !important;
+        orphans: 3;
+        widows: 3;
+      }
+
+      strong, b {
+        color: #0F172A !important;
+        font-weight: 700 !important;
+      }
+
+      a {
+        color: #1D4ED8 !important;
+        text-decoration: underline !important;
+      }
+
+      code {
+        background: #F1F5F9 !important;
+        color: #0F172A !important;
+        border: 0.5pt solid #CBD5E1 !important;
+        border-radius: 3pt !important;
+        padding: 0.5pt 3pt !important;
+        font-size: 8.5pt !important;
+      }
+
+      /* Clean Definition Cards & Callouts */
+      .print-box-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8pt !important;
+      }
+
+      .print-box-grid > div,
+      .print-callout {
+        background: #F8FAFC !important;
+        border: 0.8pt solid #CBD5E1 !important;
+        border-radius: 6pt !important;
+        padding: 8pt 10pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Clean Legal Table */
+      .print-table-wrap {
+        border: 0.8pt solid #94A3B8 !important;
+        border-radius: 6pt !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.8pt !important;
+      }
+
+      thead {
+        display: table-header-group !important;
+        background: #F1F5F9 !important;
+      }
+
+      th, td {
+        padding: 6pt 8pt !important;
+        border-bottom: 0.6pt solid #CBD5E1 !important;
+        vertical-align: top !important;
+      }
+
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .brand-img-live {
+        opacity: 1 !important;
+      }
+      .brand-img-fallback {
+        display: none !important;
+      }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Reading Progress & Volumetric Obsidian-Sapphire Backdrop -->
+  <!-- Reading Progress & Volumetric Obsidian-Sapphire Backdrop (Hidden in Print) -->
   <div id="scrollProgress" aria-hidden="true"></div>
   <div class="arch-grid" aria-hidden="true"></div>
   <div class="aurora-orb aurora-1" aria-hidden="true"></div>
   <div class="aurora-orb aurora-2" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. STICKY EXECUTIVE FROSTED GLASS NAVBAR (Unified with velqur.in HQ)
+       1. STICKY EXECUTIVE FROSTED GLASS NAVBAR (Hidden in Print)
        ========================================================================= -->
   <header class="glass-header sticky top-0 z-50 w-full no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
@@ -533,9 +765,37 @@
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
 
     <!-- =========================================================================
-         2. EXECUTIVE HERO & 4 TL;DR TRUST PILLARS
+         PRINT-ONLY OFFICIAL VELQUR CORPORATE LEGAL LETTERHEAD (Visible ONLY in PDF)
          ========================================================================= -->
-    <header class="max-w-4xl mx-auto text-center mb-10">
+    <div class="print-only" style="border-bottom: 2pt solid #0F172A; padding-bottom: 11pt; margin-bottom: 14pt;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12pt;">
+        <div style="display: flex; align-items: center; gap: 10pt;">
+          <img src="logo.png" alt="Velqur" width="38" height="38" style="width: 38px; height: 38px; object-fit: contain; border-radius: 8px; border: 1px solid #CBD5E1; padding: 3px; background: #0B0E17;" />
+          <div>
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16pt; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; line-height: 1.1;">VELQUR</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; font-weight: 600; color: #475569; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2pt;">Independent Software Studio · India</div>
+          </div>
+        </div>
+        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #334155; line-height: 1.45;">
+          <div><strong>Document:</strong> Official Privacy Policy</div>
+          <div><strong>Effective Date:</strong> December 16, 2026</div>
+          <div><strong>Canonical URL:</strong> https://velqur.in/privacy.html</div>
+        </div>
+      </div>
+      <div style="margin-top: 10pt;">
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19pt; font-weight: 800; color: #0F172A; letter-spacing: -0.02em;">
+          Privacy Policy &amp; Trust Center
+        </div>
+        <div style="font-size: 9pt; color: #334155; margin-top: 3pt;">
+          Applies to Velqur Studio HQ (<strong>velqur.in</strong>), Haal Chaal Android App (<strong>haalchaal.velqur.in</strong>), and Velqur Web Tools Hub (<strong>tools.velqur.in</strong>).
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         2. SCREEN HERO & 4 TL;DR TRUST PILLARS
+         ========================================================================= -->
+    <div class="screen-hero max-w-4xl mx-auto text-center mb-10">
       <div
         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-4 font-mono text-[10.5px] font-bold uppercase tracking-widest"
         style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--accent-ice);"
@@ -551,12 +811,12 @@
       <p class="text-sm sm:text-base max-w-2xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
         Plain, honest transparency on how <strong style="color: var(--text-primary);">Velqur</strong> (<code class="font-mono text-xs" style="color: var(--accent-ice);">velqur.in</code>), the <strong style="color: var(--text-primary);">Haal Chaal</strong> Android application (<code class="font-mono text-xs">haalchaal.velqur.in</code>), and the <strong style="color: var(--text-primary);">Velqur Tools Hub</strong> (<code class="font-mono text-xs">tools.velqur.in</code>) collect, protect, and respect your data.
       </p>
-    </header>
+    </div>
 
-    <!-- 4 Plain-English Trust Pillars -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10" aria-label="Privacy highlights summary">
+    <!-- 4 Plain-English Trust Pillars (Renders as clean 2x2 Executive Summary in Print!) -->
+    <section class="print-summary-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10" aria-label="Privacy highlights summary">
       <div class="glass-card p-5">
-        <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
+        <div class="pillar-icon w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
           <i class="fas fa-lock"></i>
         </div>
         <h2 class="font-display font-bold text-base mb-1">Private Messaging</h2>
@@ -564,7 +824,7 @@
       </div>
 
       <div class="glass-card p-5">
-        <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-prism);">
+        <div class="pillar-icon w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-prism);">
           <i class="fas fa-microchip"></i>
         </div>
         <h2 class="font-display font-bold text-base mb-1">100% Client-Side Tools</h2>
@@ -572,7 +832,7 @@
       </div>
 
       <div class="glass-card p-5">
-        <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3 text-amber-400" style="background: var(--glass-subtle); border-color: var(--glass-border);">
+        <div class="pillar-icon w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3 text-amber-400" style="background: var(--glass-subtle); border-color: var(--glass-border);">
           <i class="fas fa-rectangle-ad"></i>
         </div>
         <h2 class="font-display font-bold text-base mb-1">Transparent Web Ads</h2>
@@ -580,7 +840,7 @@
       </div>
 
       <div class="glass-card p-5">
-        <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3 text-emerald-400" style="background: var(--glass-subtle); border-color: var(--glass-border);">
+        <div class="pillar-icon w-10 h-10 rounded-xl border flex items-center justify-center text-base mb-3 text-emerald-400" style="background: var(--glass-subtle); border-color: var(--glass-border);">
           <i class="fas fa-user-check"></i>
         </div>
         <h2 class="font-display font-bold text-base mb-1">Full Deletion Control</h2>
@@ -588,7 +848,7 @@
       </div>
     </section>
 
-    <!-- Mobile Quick-Jump Pills (Clean Hashless Scroll) -->
+    <!-- Mobile Quick-Jump Pills (Hidden in Print) -->
     <nav class="lg:hidden flex flex-wrap gap-2 justify-center mb-8 no-print" aria-label="Quick section links">
       <button type="button" data-scroll-target="scope" class="toc-link !w-auto !py-1.5 !px-3 !text-xs border" style="background: var(--glass-bg); border-color: var(--glass-border);">1. Scope</button>
       <button type="button" data-scroll-target="haalchaal-app" class="toc-link !w-auto !py-1.5 !px-3 !text-xs border" style="background: var(--glass-bg); border-color: var(--glass-border);">2. Haal Chaal</button>
@@ -602,9 +862,9 @@
     <!-- =========================================================================
          3. TWO-COLUMN STICKY TOC + COMPLETE POLICY DOCUMENT
          ========================================================================= -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="policy-layout-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- Left Sticky Navigation (Desktop) -->
+      <!-- Left Sticky Navigation (Desktop, Hidden in Print) -->
       <aside class="hidden lg:block lg:col-span-3 sticky top-24 no-print">
         <div class="glass-card p-3.5 space-y-1">
           <div class="px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-muted);">
@@ -622,8 +882,8 @@
         </div>
       </aside>
 
-      <!-- Right Complete Policy Document -->
-      <article class="lg:col-span-9 glass-card p-6 sm:p-10 md:p-12 space-y-10 text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+      <!-- Right Complete Policy Document (Expands to 100% Full A4 Width in Print) -->
+      <article class="policy-document lg:col-span-9 glass-card p-6 sm:p-10 md:p-12 space-y-10 text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
 
         <!-- SECTION 1 -->
         <section id="scope" class="policy-section space-y-4">
@@ -637,7 +897,7 @@
           <p>
             We process personal data transparently and strictly where a valid legal basis exists — including delivering the service you requested, honoring your explicit consent, fulfilling legal obligations, or safeguarding platform security under applicable Indian privacy laws (including the Digital Personal Data Protection principles) and international standards.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="print-box-grid grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="p-4 rounded-2xl border text-xs sm:text-sm" style="background: var(--glass-subtle); border-color: var(--glass-border);">
               <strong class="block mb-1" style="color: var(--text-primary);">Velqur Ecosystem</strong>
               Refers collectively to <code class="font-mono text-xs">velqur.in</code> (Studio HQ), <code class="font-mono text-xs">haalchaal.velqur.in</code> &amp; the Haal Chaal Android app, and <code class="font-mono text-xs">tools.velqur.in</code> (Web Tools Hub).
@@ -672,7 +932,7 @@
             <li><strong style="color: var(--text-primary);">Push Notifications (Firebase FCM):</strong> We store your device's Firebase Cloud Messaging token solely to deliver real-time message alerts, notification inline replies, and incoming/missed call notifications.</li>
           </ul>
 
-          <div class="overflow-x-auto rounded-2xl border mt-4" style="border-color: var(--glass-border);">
+          <div class="print-table-wrap overflow-x-auto rounded-2xl border mt-4" style="border-color: var(--glass-border);">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="font-bold border-b" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--text-primary);">
                 <tr>
@@ -737,9 +997,9 @@
             <li><strong style="color: var(--text-primary);">Third-Party Advertising Cookies (Google AdSense &amp; DoubleClick DART Cookie):</strong> Google is a third-party advertising vendor across Velqur web properties. Google uses cookies (including the DART cookie) to serve ads to visitors based on their visits to our sites and other websites on the Internet.</li>
           </ul>
 
-          <div class="p-5 rounded-2xl border space-y-2 text-xs sm:text-sm" style="background: var(--glass-subtle); border-color: var(--glass-border-hover);">
+          <div class="print-callout p-5 rounded-2xl border space-y-2 text-xs sm:text-sm" style="background: var(--glass-subtle); border-color: var(--glass-border-hover);">
             <div class="font-display font-bold flex items-center gap-2" style="color: var(--text-primary);">
-              <i class="fas fa-sliders" style="color: var(--accent-ice);"></i>
+              <i class="fas fa-sliders no-print" style="color: var(--accent-ice);"></i>
               <span>Manage Your Ad &amp; Cookie Preferences</span>
             </div>
             <p>
@@ -820,7 +1080,7 @@
           <p>
             If you have questions about this Privacy Policy, wish to exercise your data deletion rights, or need to report a security concern, please contact us directly:
           </p>
-          <div class="p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background: var(--glass-subtle); border-color: var(--glass-border-hover);">
+          <div class="print-callout p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background: var(--glass-subtle); border-color: var(--glass-border-hover);">
             <div class="space-y-1 text-xs sm:text-sm">
               <div class="font-display font-bold text-base" style="color: var(--text-primary);">Velqur Privacy &amp; Support Desk</div>
               <div><strong style="color: var(--text-primary);">Contact Person:</strong> Ankit Shrivastav (Founder &amp; Principal Architect)</div>
@@ -830,18 +1090,23 @@
                 <a href="mailto:customerservice@velqur.in" class="font-mono font-bold underline" style="color: var(--accent-ice);">customerservice@velqur.in</a>
               </div>
             </div>
-            <a href="mailto:customerservice@velqur.in" class="btn-exec-primary px-5 py-3 text-xs sm:text-sm shrink-0 inline-flex items-center justify-center gap-2">
+            <a href="mailto:customerservice@velqur.in" class="no-print btn-exec-primary px-5 py-3 text-xs sm:text-sm shrink-0 inline-flex items-center justify-center gap-2">
               <i class="fas fa-envelope text-xs"></i>
               <span>Email Support</span>
             </a>
           </div>
         </section>
 
+        <!-- PRINT-ONLY OFFICIAL DOCUMENT FOOTER -->
+        <div class="print-only" style="margin-top: 20pt; padding-top: 10pt; border-top: 1pt solid #CBD5E1; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #475569; text-align: center;">
+          Official Legal Document · Velqur (https://velqur.in/privacy.html) · Unchahar, Raebareli, Uttar Pradesh, India · Support: customerservice@velqur.in
+        </div>
+
       </article>
     </div>
 
     <!-- =========================================================================
-         4. QUICK PRIVACY FAQ ACCORDION (Synced with JSON-LD FAQPage)
+         4. QUICK PRIVACY FAQ ACCORDION (Hidden in Print)
          ========================================================================= -->
     <section class="mt-14 pt-12 border-t max-w-4xl mx-auto no-print" style="border-color: var(--glass-border);">
       <div class="text-center mb-7">
@@ -905,9 +1170,9 @@
   </main>
 
   <!-- =========================================================================
-       5. EXECUTIVE FOOTER (Unified with velqur.in HQ & about.html)
+       5. EXECUTIVE FOOTER (Hidden in Print)
        ========================================================================= -->
-  <footer class="border-t mt-auto no-print" style="border-color: var(--glass-border); background: var(--bg-nav);">
+  <footer class="site-footer border-t mt-auto no-print" style="border-color: var(--glass-border); background: var(--bg-nav);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-7 border-b" style="border-color: var(--glass-border);">
         <div class="flex items-center gap-3 text-center md:text-left">
