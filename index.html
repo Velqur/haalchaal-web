@@ -42,7 +42,6 @@
 
   <!-- High-Priority Brand Asset Preload -->
   <link rel="preload" as="image" href="logo.png" fetchpriority="high" />
-  <link rel="preload" as="image" href="icon.png" />
 
   <!-- Official Velqur Brand Favicons (Cache-Busted v2 + Root /favicon.ico) -->
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -219,21 +218,25 @@
     })();
   </script>
 
-  <!-- Google AdSense Verification (0px auto-flexible slot — zero empty space!) -->
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506"
-    crossorigin="anonymous"
-  ></script>
+  <!-- Google AdSense Ownership Meta (Instant Verification; Script Deferred Until Idle/Interaction) -->
+  <meta name="google-adsense-account" content="ca-pub-6277909939753506" />
 
-  <!-- Typography: Plus Jakarta Sans, Inter & JetBrains Mono + Font Awesome -->
+  <!-- Typography: Non-Blocking Plus Jakarta Sans, Inter & JetBrains Mono (Font Awesome Removed: -273 KiB) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -277,8 +280,8 @@
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
 
       --text-primary: #F8FAFC;
-      --text-secondary: #9CA3AF;
-      --text-muted: #64748B;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
 
       --accent-ice: #93C5FD;
       --accent-prism: #818CF8;
@@ -310,8 +313,8 @@
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98);
 
       --text-primary: #090D16;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
+      --text-secondary: #334155;
+      --text-muted: #475569;
 
       --accent-ice: #2563EB;
       --accent-prism: #4F46E5;
@@ -355,14 +358,12 @@
       background: var(--splash-bg);
       padding: 24px;
       overflow: hidden;
-      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #velqurSplash.splash-exit {
       opacity: 0;
       transform: scale(1.03);
-      filter: blur(8px);
       pointer-events: none;
     }
     #velqurSplash.splash-done { display: none; }
@@ -551,23 +552,16 @@
     }
 
     .prism-shimmer {
-      background: linear-gradient(110deg, #E2E8F0 18%, #FFFFFF 38%, #93C5FD 50%, #A5B4FC 64%, #E2E8F0 84%);
-      background-size: 240% 100%;
+      background: linear-gradient(110deg, #E2E8F0 14%, #FFFFFF 38%, #93C5FD 62%, #A5B4FC 92%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: textShimmer 6.5s ease-in-out infinite;
     }
     [data-theme="light"] .prism-shimmer {
-      background: linear-gradient(110deg, #090D16 18%, #2563EB 44%, #4F46E5 58%, #090D16 84%);
-      background-size: 240% 100%;
+      background: linear-gradient(110deg, #090D16 14%, #2563EB 50%, #4F46E5 88%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-    @keyframes textShimmer {
-      0%, 100% { background-position: 100% 50%; }
-      50% { background-position: 0% 50%; }
     }
 
     /* Executive Buttons */
@@ -624,7 +618,7 @@
     .brand-img-live.is-loaded { opacity: 1; }
     .brand-img-live.is-loaded + .brand-img-fallback { opacity: 0; pointer-events: none; }
 
-    /* Animated Topology Signal Lines & Audio Waves */
+    /* Animated Topology Signal Lines & GPU-Composited Audio Waves */
     .signal-line {
       stroke-dasharray: 6 6;
       animation: signalDash 1.8s linear infinite;
@@ -633,13 +627,16 @@
 
     .hc-wave-bar {
       width: 3px;
+      height: 22px;
       border-radius: 999px;
       background: linear-gradient(180deg, #93C5FD, #818CF8);
+      transform-origin: center;
+      will-change: transform, opacity;
       animation: hcWave 1.15s ease-in-out infinite alternate;
     }
     @keyframes hcWave {
-      0% { height: 6px; opacity: 0.45; }
-      100% { height: 22px; opacity: 1; }
+      0% { transform: scaleY(0.28); opacity: 0.48; }
+      100% { transform: scaleY(1); opacity: 1; }
     }
 
     /* 3D Tilt Stage */
@@ -667,7 +664,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Auto-Flexible 0px Sponsor Slot */
+    /* Auto-Flexible 0px Sponsor Slot (Zero Non-Composited Layout Transitions) */
     .sponsor-slot {
       max-height: 0;
       opacity: 0;
@@ -676,7 +673,7 @@
       border: 0 solid transparent;
       overflow: hidden;
       pointer-events: none;
-      transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin-top 0.35s ease, padding 0.35s ease;
+      transition: opacity 0.28s ease;
     }
     .sponsor-slot.is-filled {
       max-height: 420px;
@@ -802,7 +799,7 @@
           class="hidden sm:inline-flex w-10 h-10 rounded-xl border items-center justify-center transition-colors hover:border-blue-300/45"
           style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary);"
         >
-          <i class="fab fa-github text-base"></i>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
 
         <button
@@ -812,7 +809,9 @@
           class="w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-colors"
           style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary);"
         >
-          <i class="fas fa-sun text-sm" id="themeIcon"></i>
+          <span id="themeIcon" class="inline-flex items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
         </button>
 
         <button
@@ -823,7 +822,9 @@
           class="md:hidden w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer"
           style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary);"
         >
-          <i class="fas fa-bars text-sm" id="mobileMenuIcon"></i>
+          <span id="mobileMenuIcon" class="inline-flex items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </span>
         </button>
       </div>
     </div>
@@ -935,7 +936,7 @@
                 <a href="https://haalchaal.velqur.in/" class="p-3.5 rounded-2xl border flex items-center justify-between gap-3 transition hover:border-blue-300/45 group" style="background: var(--glass-subtle); border-color: var(--glass-border);">
                   <div class="flex items-center gap-3 min-w-0">
                     <span class="brand-img-shell w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" style="width:40px;height:40px;background: var(--bg-surface); border-color: var(--glass-border);">
-                      <img src="icon.png" width="40" height="40" alt="Haal Chaal Icon" decoding="async" class="brand-img-live w-full h-full object-cover" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
+                      <img src="icon.png" width="40" height="40" alt="Haal Chaal Icon" loading="lazy" decoding="async" class="brand-img-live w-full h-full object-cover" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
                       <span class="brand-img-fallback font-display font-bold text-xs text-emerald-400">HC</span>
                     </span>
                     <div class="min-w-0">
@@ -1040,7 +1041,7 @@
                     <span>→</span>
                   </a>
                   <a id="flagshipDirectApkBtn" href="https://github.com/Velqur/haalchaal-apk/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-exec-glass px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2">
-                    <i class="fab fa-android" style="color: var(--accent-ice);"></i>
+                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" style="color: var(--accent-ice);" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.42.42 0 0 0-.15-.57.42.42 0 0 0-.57.15L16.85 9.1a11.3 11.3 0 0 0-9.7 0L5.28 5.88a.42.42 0 0 0-.57-.15.42.42 0 0 0-.15.57L6.4 9.48A10.67 10.67 0 0 0 1 18.5h22a10.67 10.67 0 0 0-5.4-9.02ZM7 15.25a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 7 15.25Zm10 0a1.25 1.25 0 1 1 1.25-1.25A1.25 1.25 0 0 1 17 15.25Z"/></svg>
                     <span id="flagshipApkLabel">Download Signed APK</span>
                   </a>
                 </div>
@@ -1052,7 +1053,7 @@
                   <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--glass-border);">
                     <div class="flex items-center gap-2.5">
                       <span class="brand-img-shell w-9 h-9 rounded-xl border flex items-center justify-center" style="width:36px;height:36px;border-color: var(--glass-border);">
-                        <img src="icon.png" width="36" height="36" alt="Haal Chaal App Icon" decoding="async" class="brand-img-live w-full h-full object-cover" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
+                        <img src="icon.png" width="36" height="36" alt="Haal Chaal App Icon" loading="lazy" decoding="async" class="brand-img-live w-full h-full object-cover" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
                         <span class="brand-img-fallback font-bold text-xs text-emerald-400">HC</span>
                       </span>
                       <div>
@@ -1079,7 +1080,7 @@
                   <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background: var(--glass-subtle); border-color: var(--glass-border);">
                     <div class="flex items-center gap-2.5">
                       <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background: rgba(147, 197, 253, 0.16); color: var(--accent-ice);">
-                        <i class="fas fa-wave-square"></i>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
                       </span>
                       <div>
                         <div class="text-xs font-bold">Opus FEC HD Voice</div>
@@ -1125,13 +1126,13 @@
           </a>
         </div>
 
-        <!-- 6 Tools Grid (Extensionless Clean Canonical URLs + Updated Upgraded Counts!) -->
+        <!-- 6 Tools Grid (Extensionless Clean Canonical URLs + Updated Upgraded Counts) -->
         <div id="hqToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
           <a href="https://tools.velqur.in/qr-studio" class="glass-card glass-spotlight p-6 flex flex-col justify-between group" data-tool-id="qr-studio">
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-qrcode"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3h2m3-7h2v2"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">UPI + LOGO</span>
               </div>
@@ -1150,7 +1151,7 @@
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-shield-halved"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5.25 3.4 10.15 8 11 4.6-.85 8-5.75 8-11V5l-8-3Z"/><path d="M12 22V2"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">6-IN-1</span>
               </div>
@@ -1169,7 +1170,7 @@
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-terminal"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">250+ CMDS</span>
               </div>
@@ -1188,7 +1189,7 @@
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-wand-magic-sparkles"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">6 ENGINES</span>
               </div>
@@ -1207,13 +1208,13 @@
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-chart-line"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">LIVE + SWP</span>
               </div>
               <h3 class="font-display font-bold text-lg mb-1.5">Crypto Futures &amp; SIP / SWP</h3>
               <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-                Live Binance 24h prices, isolated leverage PnL, liquidation &amp; exact breakeven math alongside Indian Step-Up SIP, Lumpsum, SWP income &amp; CSV schedule export.
+                Live Binance 24h prices, isolated leverage PnL, liquidation &amp; exact breakeven math alongside Indian Step-Up SIP, Lumpsum, SWP income &amp; `.csv` schedule export.
               </p>
             </div>
             <div class="relative z-10 mt-5 pt-3.5 border-t flex items-center justify-between font-mono text-[11px]" style="border-color: var(--glass-border);">
@@ -1226,7 +1227,7 @@
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">
-                  <i class="fas fa-cube"></i>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-9 5-9-5V8l9-5 9 5v8Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
                 </span>
                 <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--glass-subtle); border-color: var(--glass-border); color: var(--accent-ice);">CAMERA + 3D</span>
               </div>
@@ -1314,7 +1315,7 @@
           <details class="glass-card p-5 group">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
               <span>What is Velqur (velqur.in)?</span>
-              <i class="fas fa-chevron-down faq-chevron text-xs shrink-0" style="color: var(--accent-ice);"></i>
+              <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
               Velqur is an independent Indian software studio founded by Ankit Shrivastav in Unchahar, Raebareli, Uttar Pradesh. We build the <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--accent-ice);">Haal Chaal</a> Android messaging &amp; HD calling app and the free client-side <a href="https://tools.velqur.in/" class="underline" style="color: var(--accent-ice);">Velqur Tools Hub</a>.
@@ -1324,7 +1325,7 @@
           <details class="glass-card p-5 group">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
               <span>Where can I safely download the official Haal Chaal Android APK?</span>
-              <i class="fas fa-chevron-down faq-chevron text-xs shrink-0" style="color: var(--accent-ice);"></i>
+              <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
               Always download Haal Chaal directly from <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--accent-ice);">https://haalchaal.velqur.in/</a> or our official GitHub releases at <code class="font-mono text-xs">github.com/Velqur/haalchaal-apk</code>.
@@ -1334,7 +1335,7 @@
           <details class="glass-card p-5 group">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
               <span>Are Velqur web utilities on tools.velqur.in free and private?</span>
-              <i class="fas fa-chevron-down faq-chevron text-xs shrink-0" style="color: var(--accent-ice);"></i>
+              <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
               Yes. Every tool is 100% free with zero mandatory signups and executes locally inside your browser tab — passwords, JWTs, UPI QRs, custom logos, and 3D Cube camera frames never leave your device.
@@ -1344,7 +1345,7 @@
           <details class="glass-card p-5 group">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
               <span>Why does Velqur use separate subdomains for HQ, Haal Chaal, and Tools?</span>
-              <i class="fas fa-chevron-down faq-chevron text-xs shrink-0" style="color: var(--accent-ice);"></i>
+              <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
               Isolating <code class="font-mono text-xs">velqur.in</code>, <code class="font-mono text-xs">haalchaal.velqur.in</code>, and <code class="font-mono text-xs">tools.velqur.in</code> improves security isolation, fast edge caching, and clean navigation as each product grows independently.
@@ -1354,7 +1355,7 @@
           <details class="glass-card p-5 group">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-sm sm:text-base">
               <span>How can I contact Velqur for support or feedback?</span>
-              <i class="fas fa-chevron-down faq-chevron text-xs shrink-0" style="color: var(--accent-ice);"></i>
+              <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
               Reach us directly at <a href="mailto:customerservice@velqur.in" class="underline font-mono text-xs" style="color: var(--accent-ice);">customerservice@velqur.in</a> for support, account deletion requests, bug reports, or collaboration.
@@ -1362,12 +1363,13 @@
           </details>
         </div>
 
-        <!-- AUTO-FLEXIBLE 0PX SPONSOR SLOT (Invisible & 0px when empty; expands ONLY when filled) -->
+        <!-- AUTO-FLEXIBLE 0PX SPONSOR SLOT (WCAG-Safe `inert` — Zero `aria-hidden-focus` Violations) -->
         <div
           id="hqSponsorSlot"
           class="sponsor-slot glass-card text-center flex flex-col items-center justify-center"
+          role="region"
           aria-label="Sponsored Advertisement"
-          aria-hidden="true"
+          inert
         >
           <span class="font-mono text-[10px] tracking-widest uppercase mb-2" style="color: var(--text-muted);">Sponsored</span>
           <ins
@@ -1378,7 +1380,6 @@
             data-ad-format="auto"
             data-full-width-responsive="true"
           ></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
       </div>
     </section>
@@ -1393,7 +1394,7 @@
         <div class="lg:col-span-4 space-y-3.5">
           <a href="#top" data-scroll-target="top" class="inline-flex items-center gap-3">
             <span class="brand-img-shell w-10 h-10 rounded-xl border flex items-center justify-center" style="width:40px;height:40px;background: var(--glass-subtle); border-color: var(--glass-border);">
-              <img src="logo.png" width="40" height="40" alt="Velqur Logo" decoding="async" class="brand-img-live w-full h-full object-contain p-1" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
+              <img src="logo.png" width="40" height="40" alt="Velqur Logo" loading="lazy" decoding="async" class="brand-img-live w-full h-full object-contain p-1" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'" />
               <span class="brand-img-fallback font-display font-extrabold text-sm" style="color: var(--accent-ice);">V</span>
             </span>
             <span class="font-display font-bold text-xl tracking-tight">Velqur</span>
@@ -1492,11 +1493,16 @@
       const themeIcon = document.getElementById('themeIcon');
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
+      const SUN_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const MOON_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
+      const MENU_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+      const CLOSE_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
       function applyTheme(theme) {
         const isDark = theme !== 'light';
         const resolved = isDark ? 'dark' : 'light';
         htmlEl.setAttribute('data-theme', resolved);
-        if (themeIcon) themeIcon.className = isDark ? 'fas fa-sun text-sm' : 'fas fa-moon text-sm';
+        if (themeIcon) themeIcon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
         if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#05060A' : '#F6F7FB');
         try { localStorage.setItem('hc_theme', resolved); } catch (_) {}
       }
@@ -1512,7 +1518,7 @@
       function setDrawer(open) {
         mobileDrawer?.classList.toggle('open', open);
         mobileBtn?.setAttribute('aria-expanded', String(open));
-        if (mobileIcon) mobileIcon.className = open ? 'fas fa-times text-sm' : 'fas fa-bars text-sm';
+        if (mobileIcon) mobileIcon.innerHTML = open ? CLOSE_SVG : MENU_SVG;
       }
       mobileBtn?.addEventListener('click', () => setDrawer(!mobileDrawer?.classList.contains('open')));
 
@@ -1653,7 +1659,7 @@
               <div class="relative z-10">
                 <div class="flex items-center justify-between mb-4">
                   <span class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base" style="background:var(--glass-subtle);border-color:var(--glass-border);color:var(--accent-ice)">
-                    <i class="fas ${esc(tool.icon || 'fa-toolbox')}"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
                   </span>
                   <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="background:var(--glass-subtle);border-color:var(--glass-border);color:var(--accent-ice)">${esc(tool.badge || 'NEW')}</span>
                 </div>
@@ -1676,12 +1682,14 @@
 
           const total = document.querySelectorAll('#hqToolsGrid [data-tool-id]').length;
           const topoSub = document.getElementById('topoToolsSub');
-          if (topoSub && total > 0) topoSub.textContent = `${total} Client-Side Web Utilities`;
-          bindSpotlights(grid);
+          if (topoSub && total > 0) {
+            topoSub.textContent = `${total} Client-Side Web Utilities`;
+          }
+          if (grid) bindSpotlights(grid);
         } catch (_) {}
       })();
 
-      /* 11. AUTO-FLEXIBLE 0PX SPONSOR SLOT OBSERVER */
+      /* 11. AUTO-FLEXIBLE 0PX SPONSOR SLOT OBSERVER + DEFERRED ADSENSE LOADER */
       const sponsorSlot = document.getElementById('hqSponsorSlot');
       if (sponsorSlot) {
         const adIns = sponsorSlot.querySelector('ins.adsbygoogle');
@@ -1692,13 +1700,31 @@
           const hasH = iframe && iframe.getBoundingClientRect().height > 12;
           const filled = status === 'filled' || (status !== 'unfilled' && hasH);
           sponsorSlot.classList.toggle('is-filled', Boolean(filled));
-          sponsorSlot.setAttribute('aria-hidden', String(!filled));
+          sponsorSlot.inert = !filled;
         };
         if (adIns && 'MutationObserver' in window) {
           new MutationObserver(checkFill).observe(adIns, { attributes: true, attributeFilter: ['data-ad-status', 'style'], childList: true, subtree: true });
         }
-        window.setTimeout(checkFill, 1800);
-        window.setTimeout(checkFill, 4500);
+
+        let adsBooted = false;
+        const bootAdSense = () => {
+          if (adsBooted) return;
+          adsBooted = true;
+          ['scroll', 'pointerdown', 'keydown'].forEach((ev) => window.removeEventListener(ev, bootAdSense));
+          const s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506';
+          s.onload = () => {
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_) {}
+            window.setTimeout(checkFill, 1500);
+            window.setTimeout(checkFill, 4000);
+          };
+          document.head.appendChild(s);
+        };
+
+        ['scroll', 'pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, bootAdSense, { passive: true, once: true }));
+        window.addEventListener('load', () => window.setTimeout(bootAdSense, 3200), { once: true });
       }
 
       /* 12. INTERACTIVE SILVER-SAPPHIRE CONSTELLATION CANVAS */
